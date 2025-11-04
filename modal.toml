@@ -1,0 +1,24 @@
+[project]
+name = "whisper-modal-atomizer"
+description = "AI Content Atomizer Platform - Transform audio/video into social media assets"
+version = "1.0.0"
+
+[secrets]
+# Required secrets (create these in Modal dashboard)
+# modal secret create anthropic-api-key ANTHROPIC_API_KEY=<your-key>
+# modal secret create openai-api-key OPENAI_API_KEY=<your-key>
+required = [
+    "anthropic-api-key",
+]
+
+[volumes]
+# Persistent volumes for model caching
+whisper-model-cache = { mount = "/cache" }
+
+[build]
+# Build configuration
+python_version = "3.11"
+
+[deploy]
+# Deployment settings
+environment = "production"
